@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disco Fever - Final</title>
+    
+    <!-- Favicon: Imagen que aparece en la pestaña del navegador -->
+    <link rel="icon" href="asents/vectores/Logo_color_ 1.svg" type="image/svg+xml">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./estilos.css">
+</head>
+<body>
+
+    <div class="particulas-container">
+        <div class="particula" style="left: 45%; animation-duration: 5s;"></div>
+        <div class="particula" style="left: 50%; animation-duration: 7s; animation-delay: 1s;"></div>
+        <div class="particula" style="left: 55%; animation-duration: 6s; animation-delay: 2s;"></div>
+        <div class="particula" style="left: 48%; animation-duration: 8s; animation-delay: 0.5s;"></div>
+        <div class="particula" style="left: 52%; animation-duration: 4s; animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Las franjas regresan al nivel global para aparecer detrás de todo el contenido -->
+    <div class="stripe-background">
+        <div class="stripe s1"></div>
+        <div class="stripe s2"></div>
+        <div class="stripe s3"></div>
+        <div class="stripe s4"></div>
+        <div class="stripe s5"></div>
+    </div>
+
+    <main class="main-container" id="inicio">
+        
+        <div class="fondo-unificado"></div>
+
+        <div id="pista-izquierda" class="zona-pista-lateral"></div>
+        <div id="pista-derecha" class="zona-pista-lateral"></div>
+
+        <section class="center-content">
+            <div class="vinyl-container">
+                <img src="asents/vectores/vinyl_base.svg" alt="Base Vinilo" class="vinyl-base">
+                <img src="asents/vectores/vinyl_lineas.svg" alt="Líneas Vinilo" class="vinyl-lineas">
+                <img src="asents/vectores/Logo_color_ 1.svg" alt="Disco Fever" class="disco-logo">
+            </div>
+
+            <div class="dynamic-phrase" id="phrase-element">
+                Frases de bienvenida dinámica
+            </div>
+        </section>
+
+        <button class="scroll-btn" id="btn-scroll">Scroll to Dance</button>
+    </main>
+
+    <!-- Menú Lateral movido fuera de main para que siempre esté por encima de todo -->
+    <div class="menu-lateral-wrapper">
+        <div class="pista-indicador">
+            <div class="linea-negra"></div>
+            <div class="cuadro-indicador" id="indicador-movil"></div>
+        </div>
+
+        <nav class="side-menu">
+            <a href="#inicio" class="activo">Inicio</a>
+            <div class="separador"></div>
+            <a href="#origen">Origen</a>
+            <div class="separador"></div>
+            <a href="#historia">Historia</a>
+            <div class="separador"></div>
+            <a href="#artistas">Artistas</a>
+            <div class="separador"></div>
+            <a href="#player">Player</a>
+            <div class="separador"></div>
+            <a href="#legado">Legado</a>
+        </nav>
+    </div>
+
+    <!-- Botón de Mute Global -->
+    <div class="mute-container">
+        <img src="asents/imagenes/pause.png" alt="Control de Sonido" id="btn-mute" class="mute-icon">
+    </div>
+
+    <section id="origen">
+        <!-- Contenedor principal de la sección, centrado -->
+        <div class="center-content">
+            
+            <!-- Título para la sección de Definición -->
+            <h2 class="retro-title-center reveal-on-scroll">Definición</h2>
+    
+            <!-- Carrusel para DEFINICIÓN -->
+            <div class="card-slider reveal-on-scroll">
+                <!-- Flecha de navegación izquierda -->
+                <button class="slider-arrow left-arrow" aria-label="Tarjeta anterior">&lt;</button>
+                
+                <!-- Contenedor que recorta y oculta las tarjetas que no se ven -->
+                <div class="card-slider-viewport">
+                    <!-- Pista que se mueve horizontalmente con todas las tarjetas -->
+                    <div class="card-slider-track">
+    
+                        <!-- TARJETA 1: Estructura Rítmica -->
+                        <div class="disco-card">
+                            <!-- Parte superior: Contenedor del video -->
+                            <div class="card-video-wrapper">
+                                <!-- COMENTARIO: Para cambiar el video, reemplaza la ruta en el atributo 'src' -->
+                                <video loop>
+                                    <source src="asents/videos/video 1definicion 1.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <!-- Parte inferior: Texto de la tarjeta -->
+                            <div class="card-text-content">
+                                <h3>Estructura Rítmica</h3>
+                                <p>Se distingue por el patrón de batería "four-on-the-floor", donde el bombo marca cada tiempo del compás con intensidad constante.</p>
+                            </div>
+                        </div>
+    
+                        <!-- TARJETA 2: Instrumentación Clave -->
+                        <div class="disco-card">
+                            <div class="card-video-wrapper">
+                                <!-- COMENTARIO: Para cambiar el video, reemplaza la ruta en el atributo 'src' -->
+                                <video loop>
+                                    <source src="asents/videos/video 2 definicion 2.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="card-text-content">
+                                <h3>Instrumentación Clave</h3>
+                                <p>Uso prominente de sintetizadores, guitarras con wah-wah, bajos sincopados y secciones de cuerdas y vientos.</p>
+                            </div>
+                        </div>
+    
+                    </div>
+                </div>
+    
+                <!-- Flecha de navegación derecha -->
+                <button class="slider-arrow right-arrow" aria-label="Siguiente tarjeta">&gt;</button>
+            </div>
+
+            <!-- Título para la sección de Origen -->
+            <h2 class="retro-title-center reveal-on-scroll">Origen</h2>
+
+            <!-- Carrusel para ORIGEN -->
+            <div class="card-slider reveal-on-scroll">
+                <!-- Flecha de navegación izquierda -->
+                <button class="slider-arrow left-arrow" aria-label="Tarjeta anterior">&lt;</button>
+                
+                <!-- Contenedor que recorta y oculta las tarjetas que no se ven -->
+                <div class="card-slider-viewport">
+                    <!-- Pista que se mueve horizontalmente con todas las tarjetas -->
+                    <div class="card-slider-track">
+    
+                        <!-- TARJETA 1: Nacimiento en los Clubes -->
+                        <div class="disco-card">
+                            <div class="card-video-wrapper">
+                                <!-- COMENTARIO: Para cambiar el video, reemplaza la ruta en el atributo 'src' -->
+                                <video loop>
+                                    <source src="asents/videos/video 1 origen 1.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="card-text-content">
+                                <h3>Nacimiento en los Clubes</h3>
+                                <p>Nació a principios de los 70 en los clubes de comunidades afroamericanas, latinas y LGBTQ+ de Nueva York y Filadelfia.</p>
+                            </div>
+                        </div>
+    
+                        <!-- TARJETA 2: Influencia Cultural -->
+                        <div class="disco-card">
+                            <div class="card-video-wrapper">
+                                <!-- COMENTARIO: Para cambiar el video, reemplaza la ruta en el atributo 'src' -->
+                                <video loop>
+                                    <source src="asents/videos/video 2 origen 2.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="card-text-content">
+                                <h3>Influencia Cultural</h3>
+                                <p>Artistas como Donna Summer y los Bee Gees llevaron el género a las listas de éxitos mundiales, definiendo una era.</p>
+                            </div>
+                        </div>
+    
+                    </div>
+                </div>
+    
+                <!-- Flecha de navegación derecha -->
+                <button class="slider-arrow right-arrow" aria-label="Siguiente tarjeta">&gt;</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="section-timeline">
+        <h2 class="retro-title-center reveal-on-scroll">LÍNEA DEL TIEMPO</h2>
+        <div class="timeline-wrapper reveal-on-scroll">
+            <!-- Contenedor de la línea de tiempo recta -->
+            <div class="timeline-container-straight">
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1970">1970</button>
+                    <div id="info-1970" class="timeline-info"><h4>El Sonido del Underground</h4><p>Nacen las primeras discotecas en Nueva York, mezclando funk y soul.</p></div>
+                    <img src="asents/imagenes/1970 Imagen.jpg" alt="Discoteca de los 70" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1974">1974</button>
+                    <div id="info-1974" class="timeline-info"><h4>"Rock the Boat"</h4><p>The Hues Corporation lanza un hit que define el ritmo bailable del género.</p></div>
+                    <img src="asents/imagenes/1974 H.jpg" alt="The Hues Corporation" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1976">1976</button>
+                    <div id="info-1976" class="timeline-info"><h4>La Fiebre se Expande</h4><p>El género domina las radios y pistas de baile en Europa y América.</p></div>
+                    <img src="asents/imagenes/1976.jpg" alt="Pista de baile disco" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1977">1977</button>
+                    <div id="info-1977" class="timeline-info"><h4>Saturday Night Fever</h4><p>La película convierte el disco en un fenómeno cultural mundial.</p></div>
+                    <img src="asents/imagenes/1977 h.jpg" alt="John Travolta en Saturday Night Fever" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1978">1978</button>
+                    <div id="info-1978" class="timeline-info"><h4>Reinas del Disco</h4><p>Donna Summer y Gloria Gaynor se consolidan como las voces icónicas.</p></div>
+                    <img src="asents/imagenes/1978 h.jpg" alt="Donna Summer" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1979">1979</button>
+                    <div id="info-1979" class="timeline-info"><h4>Disco Demolition Night</h4><p>Un evento en Chicago simboliza la reacción anti-disco y su declive.</p></div>
+                    <img src="asents/imagenes/1979 h.jpg" alt="Disco Demolition Night" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1980">1980</button>
+                    <div id="info-1980" class="timeline-info"><h4>La Transformación</h4><p>El disco evoluciona, dando origen a géneros como el Post-disco y el House.</p></div>
+                    <img src="asents/imagenes/1980.jpeg" alt="Club de música House" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-1998">1998</button>
+                    <div id="info-1998" class="timeline-info"><h4>El Renacimiento</h4><p>Artistas como Daft Punk reviven el sonido con un enfoque electrónico.</p></div>
+                    <img src="asents/imagenes/1998.jpg" alt="Daft Punk" class="timeline-image">
+                </div>
+                <div class="timeline-item">
+                    <button class="timeline-year-btn" data-target="info-2000">2000</button>
+                    <div id="info-2000" class="timeline-info"><h4>Legado Eterno</h4><p>El Nu-disco y el Pop moderno continúan bebiendo de su influencia.</p></div>
+                    <img src="asents/imagenes/2000.jpg" alt="Dua Lipa en concierto" class="timeline-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="artistas" class="section-hall">
+        <!-- Capa para el fondo de ladrillo o foto personalizada (Solo en esta sección) -->
+        <div class="brick-layer"></div>
+
+        <!-- Poste de luz callejero que parpadea -->
+        <div class="street-lamp">
+            <div class="lamp-post"></div>
+            <div class="lamp-head"></div>
+            <div class="lamp-light"></div>
+        </div>
+
+        <h2 class="retro-title-center reveal-on-scroll">PARED DE LA FAMA</h2>
+        <div class="artist-grid reveal-on-scroll">
+            
+            <!-- TARJETA: Donna Summer (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/DonnaSummer.jpg" alt="Donna Summer"><p>Donna Summer</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Donna Summer</h3>
+                        <p>La "Reina del Disco", conocida por su poderosa voz y éxitos como "I Feel Love" y "Hot Stuff".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/2eogQKWWoohI3BSnoG7E2U" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Bee Gees (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/Bee_Gees_1977.jpg" alt="Bee Gees"><p>Bee Gees</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Bee Gees</h3>
+                        <p>El trío australiano-británico que definió la banda sonora de "Saturday Night Fever" con su falsete icónico.</p>
+                        <a href="https://open.spotify.com/intl-es/artist/1LZEQNv7sE11VDY3SdxQeN" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: CHIC (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/Chic.jpg" alt="Chic"><p>CHIC</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>CHIC</h3>
+                        <p>Liderados por Nile Rodgers, crearon un sonido funk-disco sofisticado con hits como "Le Freak" y "Good Times".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/0Xf8oDAJYd2D0k3NLI19OV" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Gloria Gaynor (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/Gloria_Gaynor_(1976).jpg" alt="Gloria Gaynor"><p>Gloria Gaynor</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Gloria Gaynor</h3>
+                        <p>Su himno "I Will Survive" se convirtió en un símbolo de empoderamiento y resiliencia en la era disco.</p>
+                        <a href="https://open.spotify.com/intl-es/artist/6V6WCgi7waF55bJmylC4H5" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: ABBA (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/abba-en-1978.jpg" alt="ABBA"><p>ABBA</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>ABBA</h3>
+                        <p>El cuarteto sueco que conquistó el mundo con melodías pegadizas y armonías vocales en canciones como "Dancing Queen".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/0LcJLqbBmaGUft1e9Mm8HV" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Village People (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/village people.jpg" alt="Village People"><p>Village People</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Village People</h3>
+                        <p>Famosos por sus disfraces temáticos y éxitos bailables como "Y.M.C.A." y "Macho Man".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/0dCKce6tJJdHvlWnDMwzPW" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Boney M. (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/boneym.jpg" alt="Boney M."><p>Boney M.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Boney M.</h3>
+                        <p>Grupo euro-caribeño que dominó las listas con su mezcla de disco, reggae y pop, con temas como "Daddy Cool".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/54R6Y0I7jGUCveDTtI21nb" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: KC & The Sunshine Band (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/kcand.jpg" alt="KC & The Sunshine Band"><p>KC & The Sunshine Band</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>KC & The Sunshine Band</h3>
+                        <p>Pioneros del funk y disco con un sonido alegre y bailable, conocidos por "Get Down Tonight".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/3mQBpAOMWYqAZyxtyeo4Lo" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Earth, Wind & Fire (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/earth.jpg" alt="Earth, Wind & Fire"><p>Earth, Wind & Fire</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Earth, Wind & Fire</h3>
+                        <p>Fusionaron funk, soul, jazz y disco, creando un sonido único y espiritual con éxitos como "September".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/4QQgXkCYTt3BlENzhyNETg" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Sister Sledge (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/sister.jpg" alt="Sister Sledge"><p>Sister Sledge</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Sister Sledge</h3>
+                        <p>Grupo vocal femenino conocido por sus armonías y el hit "We Are Family", producido por Nile Rodgers.</p>
+                        <a href="https://open.spotify.com/intl-es/artist/6gkWznnJkdkwRPVcmnrays" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Kool & The Gang (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/key-tracks-kool-and-the-gang-ladies-night-title.58fbe35b.jpg" alt="Kool & The Gang"><p>Kool & The Gang</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Kool & The Gang</h3>
+                        <p>Banda que evolucionó del funk al disco y R&B, con clásicos como "Celebration" y "Ladies' Night".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/3VNITwohbvU5Wuy5PC6dsI" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA: Sylvester (Audio eliminado por petición) -->
+            <div class="artist-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="asents/imagenes/silvester.jpg" alt="Sylvester"><p>Sylvester</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Sylvester</h3>
+                        <p>Icono de la música disco y LGBTQ+, famoso por su voz de falsete y el éxito "You Make Me Feel (Mighty Real)".</p>
+                        <a href="https://open.spotify.com/intl-es/artist/5TGTpu4g8siFOIctZuQO7y" target="_blank" class="spotify-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.842 17.27c-.246.402-.75.53-1.152.284-2.062-1.25-4.62-1.52-7.704-.85-1.02.22-2.02-.37-2.24-.99-.22-.62.37-1.22 1.02-1.44 3.63-.78 6.57-.47 8.95 1.02.402.246.53.75.284 1.152zM19.19 14.19c-.31.51-.95.67-1.46.36-2.47-1.5-5.9-1.9-9.9-.96-.82.2-1.62-.28-1.82-.99-.2-.71.28-1.41.99-1.62 4.5-.96 8.3-0.5 11.07 1.1.51.31.67.95.36 1.46zM19.68 11.02c-.37.61-1.14.8-1.75.43-2.7-1.65-6.7-2.1-11.2-.96-.92.2-1.82-.28-2.02-.99-.2-.71.28-1.41.99-1.62 5.06-1.08 9.5-0.5 12.5 1.3.61.37.8.99.43 1.75z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="player" class="section-player">
+        <h2 class="retro-title-center">THE SOUNDBOARD</h2>
+
+        <div class="player-main-layout">
+            <!-- Columna de Playlist (Izquierda) -->
+            <div class="playlist-column">
+                <button class="playlist-arrow up" id="p-scroll-up">&and;</button>
+                <div class="playlist-viewport">
+                    <div class="playlist-track" id="playlist-track">
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/1 i feel love.jpg" alt="Song"><span class="playlist-item-name">I Feel Love</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/2-13 Saturday Night Fever.jpg" alt="Song"><span class="playlist-item-name">Stayin' Alive</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/3 C'est Chic.jpg" alt="Song"><span class="playlist-item-name">Le Freak</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/4 Love Tracks.jpg" alt="Song"><span class="playlist-item-name">I Will Survive</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/5 Arrival.png" alt="Song"><span class="playlist-item-name">Dancing Queen</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/6 Cruisin'.jpg" alt="Song"><span class="playlist-item-name">Y.M.C.A.</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/7 Nightflight to Venus.jpg" alt="Song"><span class="playlist-item-name">Rasputin</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/8 The Best of Earth, Wind & Fire, Vol. 1.jpg" alt="Song"><span class="playlist-item-name">September</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/9 - 19 We Are Family.jpg" alt="Song"><span class="playlist-item-name">We Are Family</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/10-28 KC and the Sunshine Band.jpg" alt="Song"><span class="playlist-item-name">Get Down Tonight</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/11-29 Step II.jpg" alt="Song"><span class="playlist-item-name">Mighty Real</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/12 Bad Girls.jpg" alt="Song"><span class="playlist-item-name">Hot Stuff</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/2-13 Saturday Night Fever.jpg" alt="Song"><span class="playlist-item-name">Night Fever</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/14 Risqué.jpg" alt="Song"><span class="playlist-item-name">Good Times</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/15-24 Voulez-Vous.jpg" alt="Song"><span class="playlist-item-name">Gimme! Gimme! Gimme!</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/16 Macho Man.jpg" alt="Song"><span class="playlist-item-name">Macho Man</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/17 Take the Heat off Me.jpg" alt="Song"><span class="playlist-item-name">Daddy Cool</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/18 Raise!.jpg" alt="Song"><span class="playlist-item-name">Let's Groove</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/9 - 19 We Are Family.jpg" alt="Song"><span class="playlist-item-name">Greatest Dancer</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/20 Thank God It's Friday.jpg" alt="Song"><span class="playlist-item-name">Last Dance</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/21 Children of the World.jpg" alt="Song"><span class="playlist-item-name">You Should Be Dancing</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/22 todos a bailar chic.jpg" alt="Song"><span class="playlist-item-name">Everybody Dance</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/23 Never Can Say Goodbye.jpg" alt="Song"><span class="playlist-item-name">Never Can Say Goodbye</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/15-24 Voulez-Vous.jpg" alt="Song"><span class="playlist-item-name">Voulez-Vous</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/25 Go West.jpg" alt="Song"><span class="playlist-item-name">In the Navy</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/26 Take the Heat off Me.jpg"><span class="playlist-item-name">Sunny</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/27 I Am.jpg"><span class="playlist-item-name">Boogie Wonderland</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/10-28 KC and the Sunshine Band.jpg" alt="Song"><span class="playlist-item-name">That's the Way</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/11-29 Step II.jpg" alt="Song"><span class="playlist-item-name">Dance (Disco Heat)</span></div>
+                        <div class="playlist-item"><img src="asents/imagenes/Nueva carpeta (2)/30 Diana.jpg" alt="Song"><span class="playlist-item-name">I'm Coming Out</span></div>
+                    </div>
+                </div>
+                <button class="playlist-arrow down" id="p-scroll-down">&or;</button>
+            </div>
+
+            <!-- Columna Central: Vinilo y Controles -->
+            <div class="vinyl-column">
+                <div class="vinyl-player-space" id="player-vinyl-container">
+                    <img src="asents/vectores/vinyl_base.svg" alt="Vinilo Base" class="vinyl-base-img">
+                    <img src="asents/vectores/vinyl_lineas.svg" alt="Líneas Vinilo" class="vinyl-lines-img">
+                    <img src="asents/imagenes/Nueva carpeta (2)/1 i feel love.jpg" alt="Album Cover" class="album-cover-img" id="p-album-cover">
+                    <img src="asents/vectores/Partes player-03.png" alt="Aguja Lector" class="tonearm-img">
+                </div>
+
+                <div class="player-controls-container">
+                    <div class="player-progress-area">
+                        <span class="time-display">0:00</span>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-handle"></div>
+                        </div>
+                        <span class="time-display">3:45</span>
+                    </div>
+
+                    <div class="player-buttons-row">
+                        <button class="p-control-btn" id="p-shuffle" aria-label="Aleatorio">
+                            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.45 20 9.5V4h-5.5zm.73 11.07l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-2.73-2.73z" fill="currentColor"/></svg>
+                        </button>
+                        <button class="p-control-btn" id="p-prev" aria-label="Anterior">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+                        </button>
+                        <button class="p-control-btn play-main" id="p-play-pause" aria-label="Play/Pause">
+                            <svg viewBox="0 0 24 24" width="32" height="32" id="play-svg"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                        </button>
+                        <button class="p-control-btn" id="p-next" aria-label="Siguiente">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z" fill="currentColor"/></svg>
+                        </button>
+                    </div>
+
+                    <button class="spotify-sync-btn" id="p-spotify-link">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify Icon">
+                        AGREGAR A SPOTIFY
+                    </button>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Información del Disco -->
+            <div class="info-column">
+                <div class="song-info-card">
+                    <h3 id="p-song-title">I FEEL LOVE</h3>
+                    <p class="p-song-artist" id="p-song-artist">Donna Summer</p>
+                    <div class="p-song-metadata">
+                        <p><strong>Disco</strong> <span id="p-song-album">I Remember Yesterday</span></p>
+                        <p><strong>Compositor</strong> <span id="p-song-composer">Donna Summer, Giorgio Moroder, Pete Bellotte</span></p>
+                        <p><strong>Productor</strong> <span id="p-song-producer">Giorgio Moroder, Pete Bellotte</span></p>
+                        <p><strong>Estética</strong> <span id="p-song-aesthetic">Futurismo electrónico y sintetizadores Moog</span></p>
+                        <p><strong>Impacto</strong> <span id="p-song-impact">Sentó las bases del Hi-NRG y la música electrónica moderna.</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="legado" class="section-legacy">
+        <div class="center-content">
+            <h2 class="retro-title-center reveal-on-scroll">LEGADO</h2>
+            <div class="legacy-box reveal-on-scroll">
+                <p>La música disco no fue solo una tendencia pasajera, fue el cimiento de la música dance moderna. Géneros fundamentales como el <strong>House</strong>, el <strong>Techno</strong> y el <strong>Dance-Pop</strong> actual tienen su origen en la energía, el ritmo y la cultura de club que el Disco perfeccionó en las pistas de baile de los años 70.</p>
+            </div>
+
+            <!-- Carrusel de Géneros Influenciados -->
+            <div class="card-slider reveal-on-scroll" style="margin-top: 50px;">
+                <button class="slider-arrow left-arrow" aria-label="Tarjeta anterior">&lt;</button>
+                <div class="card-slider-viewport legacy-viewport">
+                    <div class="card-slider-track">
+                        <!-- NU-DISCO -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>NU-DISCO</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Una interpretación moderna del disco con elementos electrónicos contemporáneos y ritmos frescos.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SYNTHWAVE -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>SYNTHWAVE</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Inspirado en los 80, utiliza sintetizadores vintage y ritmos disco futuristas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ITALO DISCO -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>ITALO DISCO</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>La variante europea que introdujo un sonido más sintético y melodías espaciales a la pista.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DEEP HOUSE -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>DEEP HOUSE</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Evolución que mantiene el alma del disco pero con una atmósfera más suave y profunda.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- HOUSE -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>HOUSE</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Heredó el bombo 4/4 y la cultura de club de Chicago, usando loops de disco para crear beats infinitos.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TECHNO -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>TECHNO</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Tomó la experimentación sintética de Giorgio Moroder y la transformó en ritmos industriales en Detroit.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DANCE-POP -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>DANCE-POP</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Heredó la estructura de canción bailable, sintetizadores brillantes y el enfoque en el show visual.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HIP-HOP -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>HIP-HOP</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Se originó sampleando los "breaks" de percusión de temas disco para que los MCs pudieran rapear.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- EURODANCE -->
+                        <div class="artist-card legacy-card">
+                            <div class="card-inner">
+                                <div class="card-front legacy-front">
+                                    <h3>EURODANCE</h3>
+                                </div>
+                                <div class="card-back legacy-back">
+                                    <p>Evolución directa del Italo-disco, combinando melodías pop pegadizas con beats electrónicos potentes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <button class="slider-arrow right-arrow" aria-label="Siguiente tarjeta">&gt;</button>
+            </div>
+
+            <a href="#inicio" class="return-disco-btn reveal-on-scroll">RETURN TO THE DISCO</a>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="brick-layer"></div>
+        <div class="footer-group">
+            <div class="vinyl-container footer-vinyl">
+                <img src="asents/vectores/vinyl_base.svg" alt="Base Vinilo" class="vinyl-base">
+                <img src="asents/vectores/vinyl_lineas.svg" alt="Líneas Vinilo" class="vinyl-lineas">
+                <img src="asents/vectores/Logo_color_ 1.svg" alt="Disco Fever" class="disco-logo">
+            </div>
+            <div class="footer-curiosidad" id="footer-phrase">
+                ¿Sabías que el término "discoteca" proviene del francés "discothèque"?
+            </div>
+        </div>
+        <div class="socials">
+            <span>IG</span> / <span>FB</span> / <span>YT</span>
+        </div>
+        <p>&copy; 2026 Nicol Cortes - Diseño Gráfico & Moda</p>
+    </footer>
+
+    <script src="./app.js"></script>
+
+    <!-- Lightbox para Zoom de Imágenes -->
+    <div id="image-lightbox" class="lightbox-overlay">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-image-content">
+    </div>
+
+</body>
+</html>

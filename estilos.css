@@ -1,0 +1,1728 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN GENERAL Y VARIABLES
+   ========================================================================== */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden; /* Evita que se genere scroll horizontal al quitar los límites */
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FBE4B8; /* Color crema de respaldo */
+    scroll-behavior: smooth; /* Hace que el salto entre secciones sea suave */
+    cursor: none; /* Oculta el cursor nativo de flechita */
+    position: relative; /* Referencia para las franjas absolutas */
+}
+
+/* Estilo base para todas las secciones del sitio */
+section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 10%;
+    box-sizing: border-box;
+}
+.center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%; /* Sobre las rayas */
+    position: relative;
+    z-index: 5; /* Asegura que textos y videos estén sobre las franjas */
+}
+/* ==========================================================================
+   2. CONTENEDOR PRINCIPAL Y FONDOS
+   ========================================================================== */
+.main-container {
+    display: flex;
+    flex-direction: column; /* Esto es lo que pone la frase debajo del disco */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden; /* Añadido para contener las burbujas */
+    z-index: 3; /* Le damos mayor jerarquía que al fondo rayado */
+}
+
+.dynamic-phrase {
+    margin-top: 40px; /* Separación debajo del disco */
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    text-shadow: 0px 4px 15px rgba(0,0,0,0.9);
+    text-align: center;
+    z-index: 4;
+}
+
+
+/* Capa de fondo con la imagen de ondas oscura */
+.fondo-unificado {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* Al fondo de todo */
+}
+
+/* Contenedor de las franjas retro (Sección Origen) */
+.stripe-background {
+    position: absolute; 
+    top: 0; 
+    height: 100%; /* Se estira por todo el largo del body gracias al relative del body */
+    left: 50%; /* Lo mueve al centro */
+    transform: translateX(-50%); /* Lo alinea exactamente en el eje central */
+    display: flex;
+    width: 450px; 
+    z-index: 1; /* Al fondo, pero sobre el color crema base */
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    pointer-events: none; /* No bloquea clics */
+}
+
+.stripe { 
+    flex: 1; 
+    height: 100%; 
+}
+.s1 { background-color: rgba(193, 39, 45, 0.85); }   /* Rojo */
+.s2 { background-color: rgba(243, 112, 33, 0.85); }  /* Naranja */
+.s3 { background-color: rgba(248, 175, 60, 0.85); }  /* Amarillo */
+.s4 { background-color: rgba(139, 30, 63, 0.85); }   /* Vino */
+.s5 { background-color: rgba(0, 130, 130, 0.85); }   /* Turquesa */
+
+/* ==========================================================================
+   NUEVA CAPA: FONDO DE LADRILLO / FOTO PERSONALIZADA
+   ========================================================================== */
+.brick-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Al fondo de la sección, detrás del poste de luz y las cartas */
+    /* REEMPLAZA LA URL ABAJO POR TU IMAGEN DE LADRILLO */
+    background-image: url('asents/imagenes/ladrillo.jpg'); 
+    background-color: #151515; /* Fondo oscuro base para la pared */
+    background-size: cover;
+    background-repeat: repeat;
+    opacity: 0.4; 
+    transition: opacity 1s ease;
+}
+
+/* Burbujas decorativas para el Home con movimiento */
+.main-container::before,
+.main-container::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    z-index: 1; /* Detrás del vinilo pero sobre el fondo */
+    animation: move-bubble 30s infinite ease-in-out;
+}
+
+.main-container::before {
+    width: 500px;
+    height: 500px;
+    top: -150px;
+    left: -200px;
+    background-color: rgba(193, 39, 45, 0.08); /* Rojo muy transparente */
+}
+
+.main-container::after {
+    width: 350px;
+    height: 350px;
+    bottom: -100px;
+    right: -150px;
+    background-color: rgba(0, 130, 130, 0.08); /* Turquesa muy transparente */
+    animation-delay: -15s; /* Para que no se muevan al unísono */
+}
+
+@keyframes move-bubble {
+    0% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(40px, -60px) scale(1.05); }
+    50% { transform: translate(-20px, 30px) scale(0.95); }
+    75% { transform: translate(60px, 40px) scale(1.02); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* ==========================================================================
+   3. PISTAS DE LUCES LATERALES (ZONAS INTERACTIVAS)
+   ========================================================================== */
+.zona-pista-lateral {
+    position: absolute;
+    top: 0; bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 2px;
+}
+
+#pista-izquierda { left: 0; width: 25%; }
+#pista-derecha { right: 0; width: 25%; }
+
+.celda-pista {
+    background-color: #FFFFFF;
+    border-radius: 2px;
+    opacity: 0.02;
+    transition: opacity 0.5s ease;
+}
+
+/* Animación de destello para las luces laterales */
+@keyframes destello {
+    0%, 100% { opacity: 0.02; transform: scale(0.9); }
+    50% { 
+        opacity: 0.15; 
+        transform: scale(1.1);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* ==========================================================================
+   4. EL VINILO (PIEZA CENTRAL ANIMADA)
+   ========================================================================== */
+.vinyl-container {
+    width: 350px; 
+    height: 350px;
+    position: relative;
+    z-index: 3;
+    /* Efecto de rebote rítmico (Bass Pump) */
+    animation: bass-pump 0.5s infinite ease-in-out;
+    animation-play-state: paused; /* Se activa vía JS con la música */
+}
+
+@keyframes bass-pump {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.05); } /* El "punch" del bajo */
+    100% { transform: scale(1); }
+}
+
+.vinyl-base {
+    position: absolute;
+    width: 100%; height: 100%; top: 0; left: 0;
+    z-index: 1;
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(0,0,0,0.6); 
+}
+
+.vinyl-lineas {
+    position: absolute;
+    width: 100%; height: 100%; top: 0; left: 0;
+    z-index: 2;
+    animation: rotacion-vinilo 4s linear infinite;
+}
+
+@keyframes rotacion-vinilo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.disco-logo {
+    position: absolute;
+    width: 90%; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4; /* Logo siempre arriba del disco */
+}
+
+/* ==========================================================================
+   5. TEXTOS Y TIPOGRAFÍA RETRO
+   ========================================================================== */
+.dynamic-phrase {
+    margin-top: 40px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    text-shadow: 0px 4px 15px rgba(0,0,0,0.9);
+    text-align: center;
+    z-index: 99;
+}
+
+.retro-title {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #FBE4B8;
+    text-shadow: 4px 4px 0px #7A1A1A;
+    text-transform: uppercase;
+}
+
+.retro-title-center {
+    font-size: 3.5rem;
+    color: #F37021;
+    text-align: center;
+    text-shadow: 3px 3px 0 #000;
+    margin-bottom: 20px; /* Reducido para acercar el título al vinilo */
+    position: relative;
+    z-index: 2;
+}
+
+/* Título de la sección Historia con color diferente */
+#historia .retro-title-center {
+    color: #008282; /* Turquesa */
+    text-shadow: 3px 3px 0 #000;
+}
+
+/* ==========================================================================
+   6. MENÚ LATERAL E INDICADORES
+   ========================================================================== */
+.menu-lateral-wrapper {
+    position: fixed;
+    right: 20px; top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: row; 
+    align-items: stretch;
+    gap: 15px;
+    z-index: 10;
+}
+
+/* Pista visual negra por donde corre el indicador */
+.linea-negra {
+    position: absolute;
+    top: 0; bottom: 0; left: -20px; /* Movido a la izquierda del menú */
+    transform: translateX(-50%);
+    width: 4px; 
+    background-color: #000000;
+    border-radius: 2px;
+}
+
+/* Cuadrito turquesa que marca la sección actual */
+.cuadro-indicador {
+    position: absolute;
+    width: 25px; height: 25px; left: -20px; /* Alineado con la línea negra */
+    transform: translateX(-50%);
+    background-color: #008282; 
+    border-radius: 4px;
+    transition: top 0.4s ease-in-out;
+}
+
+.side-menu {
+    background-color: #F8AF3C;
+    border-radius: 50px;
+    padding: 20px 8px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; 
+}
+
+/* Enlaces verticales del menú */
+.side-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.85rem; 
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transition: color 0.3s ease;
+}
+
+.side-menu a.activo, .side-menu a:hover { color: #C1272D; }
+
+/* ==========================================================================
+   7. COMPONENTES DE SECCIÓN (CARDS, TIMELINE, GRID)
+   ========================================================================== */
+/* Línea de tiempo (Historia) */
+.section-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.timeline-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    z-index: 5; /* Asegura que la línea de tiempo esté sobre las franjas */
+}
+
+.timeline-container-straight {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* La línea recta que se dibuja con el scroll */
+.timeline-container-straight::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background-color: #FBE4B8;
+    transform: translateX(-50%) scaleY(var(--timeline-progress, 0));
+    transform-origin: top;
+    transition: transform 0.1s linear;
+    border-radius: 4px;
+}
+
+.timeline-item {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    height: 120px; /* Espacio vertical para cada año */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centra el botón en el eje principal */
+}
+
+.timeline-year-btn {
+    position: relative;
+    z-index: 2;
+    width: 130px;
+    height: 65px;
+    border-radius: 15px;
+    background-color: #F37021; /* Naranja */
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: 4px 4px 0px #7A1A1A; /* Efecto 3D retro */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+}
+
+.timeline-year-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #7A1A1A;
+}
+
+.timeline-year-btn.active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px #7A1A1A;
+    background-color: #C1272D; /* Rojo cuando está activo */
+}
+
+.timeline-info {
+    position: absolute;
+    width: 280px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #FBE4B8;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #F8AF3C;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+    z-index: 1;
+}
+
+/* Posicionamiento intercalado de los cuadros de texto */
+.timeline-item:nth-child(odd) .timeline-info {
+    left: 50%;
+    margin-left: 90px;
+}
+
+.timeline-item:nth-child(even) .timeline-info {
+    right: 50%;
+    margin-right: 90px;
+    text-align: right;
+}
+
+.timeline-info.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.timeline-image {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #F8AF3C;
+    box-shadow: 0 0 20px rgba(248, 175, 60, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+
+.timeline-item:nth-child(odd) .timeline-image {
+    right: 50%;
+    margin-right: 90px;
+}
+
+.timeline-item:nth-child(even) .timeline-image {
+    left: 50%;
+    margin-left: 90px;
+}
+
+.timeline-image.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Galería de Artistas */
+.section-hall,
+.main-footer {
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+    transition: background-color 1s ease;
+}
+
+/* Estilos para cuando la sección de artistas está activa en pantalla */
+body.hall-active .stripe-background {
+    opacity: 0.4; /* Oscurece un poco las franjas globales para dar atmósfera */
+}
+
+body.hall-active #artistas,
+body.hall-active .main-footer {
+    background-color: #1a1a1a; /* Oscurece el fondo base */
+}
+
+body.hall-active .brick-layer {
+    opacity: 0.2; /* El ladrillo se ve más sutil */
+}
+
+body.hall-active .lamp-light {
+    animation: lamp-flicker 4s infinite; /* El foco empieza a parpadear al llegar */
+}
+
+body.hall-active .lamp-head {
+    filter: brightness(1.2) drop-shadow(0 0 15px rgba(255, 230, 150, 0.6));
+}
+
+/* ==========================================================================
+   EFECTO "LUCES FUERA" (LIGHTS OFF)
+   ========================================================================== */
+/* Cuando una tarjeta está volteada, el foco de la calle se apaga y la web se oscurece */
+body.lights-off .lamp-light {
+    opacity: 0 !important;
+    animation: none !important;
+}
+
+body.lights-off .stripe-background {
+    opacity: 0.02; /* Casi invisibles */
+}
+
+body.lights-off #artistas {
+    background-color: #020202 !important; /* Oscuridad casi total */
+}
+
+body.lights-off #artistas .brick-layer {
+    opacity: 0.03;
+}
+
+/* Las tarjetas que NO están volteadas se desvanecen en la oscuridad */
+body.lights-off .artist-card {
+    opacity: 0.2;
+    transition: opacity 0.5s ease;
+}
+
+/* La tarjeta que SÍ está volteada se ilumina y destaca */
+body.lights-off .artist-card.is-flipped {
+    opacity: 1 !important;
+    z-index: 100;
+}
+
+body.lights-off .section-hall .retro-title-center {
+    opacity: 1;
+    animation: neon-flicker 8s infinite; /* Animación de neón intermitente */
+}
+
+/* ==========================================================================
+   ANIMACIÓN DE NEÓN PARA EL TÍTULO
+   ========================================================================== */
+@keyframes neon-flicker {
+    /* Estado encendido con resplandor intenso */
+    0%, 79%, 81%, 83%, 85%, 87%, 100% {
+        text-shadow: 
+            0 0 2px rgba(255, 255, 255, 0.4),
+            0 0 8px rgba(243, 112, 33, 0.7),
+            0 0 15px rgba(243, 112, 33, 0.2);
+        color: #F37021;
+        opacity: 1;
+    }
+    /* Breves parpadeos de "apagado/fallo" */
+    80%, 82%, 84%, 86% {
+        text-shadow: none;
+        color: #444; /* Color de tubo apagado */
+        opacity: 0.6;
+    }
+}
+
+/* Iluminación especial para la tarjeta que está volteada */
+.artist-card.is-flipped .card-inner {
+    box-shadow: 0 0 60px rgba(248, 175, 60, 0.8), 0 0 100px rgba(248, 175, 60, 0.3); 
+    transform: rotateY(180deg) scale(1.05); /* Se agranda un poco para destacar sobre el fondo oscuro */
+}
+
+.street-lamp {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* Por encima de las franjas (z-index: 1) */
+    pointer-events: none;
+}
+
+.lamp-post {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 150px;
+    background: #000;
+    border-radius: 0 0 5px 5px;
+}
+
+.lamp-head {
+    position: absolute;
+    top: 60px; /* Ajusta esta posición para que conecte bien con el poste negro */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px; /* Ajusta el ancho según el tamaño de tu foto */
+    height: 80px;  /* Ajusta el alto según el tamaño de tu foto */
+    /* ESPACIO PARA SUBIR TU FOTO DEL FARO */
+    background-image: url('asents/imagenes/foco\ 1.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 3; /* Asegura que la lámpara esté por encima de la luz */
+}
+
+.lamp-light {
+    position: absolute;
+    top: 130px; /* Bajamos el inicio de la luz para que coincida con la base del foco */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 100%;
+    background: radial-gradient(ellipse at top, rgba(255, 230, 150, 0.8) 0%, transparent 80%);
+    clip-path: polygon(48% 0%, 52% 0%, 100% 100%, 0% 100%);
+    filter: blur(15px);
+    opacity: 0; /* Apagado por defecto hasta que llegamos a la sección */
+    transition: opacity 1s ease;
+    z-index: 2; /* Un nivel por debajo de la cabeza de la lámpara */
+}
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px; /* Aumentamos el espacio para que se vean más ordenadas */
+    position: relative;
+    z-index: 2;
+    max-width: 1000px; /* Limitamos el ancho total para que las cartas no crezcan tanto */
+    margin: 0 auto;    /* Centramos la cuadrícula en la pared */
+}
+
+/* Ajuste de cuadrícula para pantallas pequeñas */
+@media (max-width: 1100px) {
+    .artist-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .artist-grid { grid-template-columns: 1fr; max-width: 260px; margin: 0 auto; }
+}
+
+.artist-card {
+    background: transparent;
+    perspective: 1000px; /* Profundidad para el efecto 3D */
+    aspect-ratio: 2 / 3; /* Proporción vertical de carta de juego (p. ej. 200px ancho x 300px alto) */
+    width: 100%;
+    cursor: none; /* Mantener el cursor de vinilo */
+}
+
+/* Contenedor que realmente gira */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Clase activada por JS al hacer clic */
+.artist-card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Caras de la tarjeta */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Oculta la cara trasera al girar */
+    backface-visibility: hidden;
+    border-radius: 15px;
+    border: 4px solid #000;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cara frontal: Foto y Nombre */
+.card-front {
+    background-color: #111;
+    color: #fff;
+    justify-content: flex-start; /* Alinea la foto arriba y el texto abajo */
+}
+
+.card-front img {
+    width: 100%;
+    height: 82%; /* La foto ocupa la mayor parte de la carta vertical */
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #F8AF3C; /* Borde retro que resalta la foto */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5); /* Sombra para profundidad */
+    margin-bottom: 12px;
+}
+
+.card-front p {
+    font-weight: 900;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Cara trasera: Biografía */
+.card-back {
+    background-color: #F8AF3C; /* Naranja/Amarillo retro */
+    color: #7A1A1A; /* Texto vino oscuro */
+    transform: rotateY(180deg);
+    justify-content: center;
+}
+
+.card-back h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+.card-back p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Estilos para el botón de Spotify en la parte trasera de la tarjeta */
+.spotify-btn {
+    display: inline-flex; /* Para alinear el icono y el texto */
+    align-items: center;
+    gap: 8px; /* Espacio entre el icono y el texto */
+    margin-top: 20px; /* Separación de la biografía */
+    padding: 10px 20px;
+    background-color: #1DB954; /* Color verde de Spotify */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px; /* Botón redondeado */
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: none; /* Mantiene el cursor de vinilo */
+}
+
+.spotify-btn:hover {
+    background-color: #1ED760; /* Verde más claro al pasar el mouse */
+    transform: translateY(-2px); /* Pequeño efecto de elevación */
+}
+
+@keyframes lamp-flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 85%, 100% { opacity: 1; filter: blur(15px) brightness(1.5); }
+    20%, 24%, 55%, 87% { opacity: 0; filter: blur(5px) brightness(0); }
+}
+
+.artist-card:hover .card-inner {
+    transform: scale(1.03);
+}
+
+.artist-card.is-flipped:hover .card-inner {
+    transform: rotateY(180deg) scale(1.03);
+}
+
+/* ==========================================================================
+   8. FOOTER Y BOTONES ESPECIALES
+   ========================================================================== */
+.main-footer {
+    background: #000; /* Fallback */
+    color: #FBE4B8;
+    padding: 60px 40px;
+    text-align: center;
+    z-index: 5;
+}
+
+.scroll-btn {
+    position: absolute;
+    bottom: 15px; left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: none;
+    color: #8B0000;
+    font-weight: bold;
+    cursor: pointer;
+    animation: float-animation 3s infinite ease-in-out;
+}
+
+@keyframes float-animation {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -10px); }
+}
+
+/* Botón Mute */
+.mute-container {
+    position: fixed;
+    bottom: 20px; 
+    left: 20px; /* Movido a la esquina inferior izquierda */
+    z-index: 100;
+}
+
+.mute-icon {
+    width: 45px; /* Tamaño del icono */
+    height: 45px;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    transform: scale(1.1); /* Estado activo por defecto */
+    filter: grayscale(0%); /* Estado activo por defecto */
+}
+
+/* Estado 'muted' que se controla con JS */
+.mute-icon.muted-state {
+    filter: grayscale(100%);
+    transform: scale(1);
+}
+/* --- PARTÍCULAS --- */
+.particulas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Las hace invisibles al mouse para no bloquear clicks */
+    z-index: 2; /* Sobre las rayas, debajo del vinilo */
+    overflow: hidden;
+}
+
+.particula {
+    position: absolute;
+    bottom: -20px;
+    width: 8px;
+    height: 8px;
+    background-color: #F8AF3C;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 10px #F8AF3C, 0 0 20px #F37021;
+    animation: subir linear infinite;
+}
+
+/* Asegurar que el reproductor y el legado estén sobre las franjas */
+.player-container, .legacy-content {
+    position: relative;
+    z-index: 5;
+}
+
+.section-player {
+    position: relative;
+    z-index: 5; /* Asegura que toda la sección esté sobre las franjas globales */
+    padding-left: 0 !important; /* Elimina el espacio lateral de la sección para llegar al borde */
+}
+
+.player-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px 1fr; /* Tres columnas para centrar el vinilo (320px) */
+    align-items: center;
+    width: 100%;
+    max-width: 1300px; /* Ancho máximo para mantener la composición equilibrada */
+    margin: 40px auto 0;
+}
+
+.song-selector-wrapper {
+    grid-column: 1; /* Ocupa la primera columna */
+    justify-self: end; /* Se pega hacia el centro (derecha) */
+    /* margin-right: 150px; */ /* Eliminado para centrar el vinilo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.songs-viewport {
+    height: 750px; /* Panel más largo para mostrar más canciones */
+    width: 140px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+}
+
+.songs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Cuadros más cerquita entre sí */
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.song-item {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto; /* Quitamos márgenes manuales, el gap se encarga del espacio */
+    border: 3px solid #000;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #000;
+    cursor: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.song-item:hover {
+    transform: scale(1.05);
+    border-color: #F8AF3C;
+}
+
+.song-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5; /* Imagen oscurecida para legibilidad */
+    transition: opacity 0.3s ease;
+}
+
+.song-item:hover img {
+    opacity: 0.8;
+}
+
+.song-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    pointer-events: none;
+}
+
+.song-overlay span {
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 2px 2px 4px #000;
+    line-height: 1.1;
+}
+
+.selector-arrow {
+    background-color: #F8AF3C;
+    border: 3px solid #000;
+    border-radius: 8px;
+    width: 60px;
+    height: 35px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.selector-arrow:hover {
+    background-color: #FBE4B8;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000;
+}
+
+.selector-arrow:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #000;
+}
+
+/* Tocadiscos (Derecha) */
+.turntable-wrapper {
+    grid-column: 2; /* Ocupa la columna central exacta */
+    display: flex;
+    justify-content: center;
+}
+
+.turntable {
+    width: 320px;
+    height: 320px;
+    background: #111;
+    border-radius: 50%;
+    border: 10px solid #222;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+@keyframes subir {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-110vh) scale(0.3); opacity: 0; }
+}
+
+/* ==========================================================================
+   9. TRANSICIÓN HOME A ORIGEN (DEGRADADO EN EL BODY)
+   ========================================================================== */
+/* Este degradado se superpone al fondo del body y crea la transición suave */
+body::before {
+    content: '';
+    position: fixed; /* Fijo para que siempre esté en la misma posición relativa a la ventana */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Cubre toda la ventana */
+    background: linear-gradient(to bottom, 
+        #FBE4B8 0%, /* Color del Home */
+        #FBE4B8 50vh, /* Se mantiene el color del Home hasta la mitad de la ventana */
+        #8B0000 150vh, /* Transiciona a color Origen a 1.5 veces la altura de la ventana */
+        #8B0000 100% /* Se mantiene el color Origen */
+    );
+    z-index: -1; /* Por debajo del ladrillo para que este sea visible */
+    pointer-events: none; /* No interfiere con el mouse */
+}
+
+/* ==========================================================================
+   16. SECCIÓN ORIGEN (SLIDER DE TARJETAS)
+   ========================================================================== */
+#origen {
+    background-color: transparent; /* El fondo ahora lo maneja el degradado global del body */
+    position: relative;
+    overflow: hidden; /* Para contener las burbujas decorativas */
+    /* El background-color aquí es un fallback, el degradado del body::before es el principal */
+}
+
+/* Burbujas decorativas retro */
+#origen::before,
+#origen::after {
+    content: '';
+    position: absolute;
+    background-color: rgba(243, 112, 33, 0.1); /* Naranja muy transparente */
+    border-radius: 50%;
+    z-index: 0;
+    animation: move-bubble 35s infinite ease-in-out; /* Movimiento lento */
+}
+
+#origen::before {
+    width: 400px;
+    height: 400px;
+    top: 10%;
+    left: -150px;
+}
+
+#origen::after {
+    width: 300px;
+    height: 300px;
+    bottom: 5%;
+    right: -120px;
+    animation-delay: -17s; /* Desfase para movimiento asincrónico */
+}
+
+.card-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px; /* Ancho máximo del carrusel (aún más compacto) */
+    position: relative; /* Para posicionar las flechas y asegurar el z-index */
+    z-index: 2; /* Asegura que las tarjetas y flechas estén sobre las franjas y burbujas */
+}
+
+.card-slider-viewport {
+    width: 100%;
+    overflow: hidden; /* La magia del carrusel: oculta lo que no se ve */
+}
+
+.card-slider-track {
+    display: flex; /* Pone las tarjetas en fila */
+    transition: transform 0.6s ease-in-out; /* Animación de deslizamiento */
+}
+
+.disco-card { /* Tarjetas más pequeñas y compactas */
+    background-color: #F8AF3C; /* Fondo amarillo/naranja retro */
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); /* Sombra más suave */
+    margin: 0 10px; /* Espacio a los lados de cada tarjeta */
+    width: calc(100% - 20px); /* Ajuste para que la tarjeta y sus márgenes quepan en el viewport */
+    flex-shrink: 0; /* Evita que las tarjetas se encojan */
+    overflow: hidden;
+    border: 4px solid #000;
+}
+
+.disco-card.is-bouncing {
+    animation: card-bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes card-bounce-in {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.card-video-wrapper { /* Contenedor del video con proporción */
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Proporción 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px; /* Bordes redondeados para el video */
+    cursor: pointer; /* Indica que el video es clickeable para play/pause */
+    background-color: #000; /* Fondo negro para el video */
+    margin-bottom: 15px; /* Espacio entre video y texto */
+}
+
+/* Icono de Play superpuesto cuando el video está pausado */
+.card-video-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px 0 20px 30px;
+    border-color: transparent transparent transparent rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(0 0 5px black);
+}
+
+.card-video-wrapper.paused::after {
+    opacity: 1;
+}
+
+.card-video-wrapper iframe,
+.card-video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none; /* Para iframes */
+    object-fit: cover; /* Para videos, para que cubran el espacio sin deformarse */
+}
+
+.card-text-content {
+    padding: 0 20px 20px 20px; /* Padding más compacto */
+    text-align: center;
+    color: #7A1A1A; /* Texto vino oscuro */
+}
+
+.card-text-content h3 {
+    font-size: 1.4rem; /* Título más compacto */
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.card-text-content p {
+    font-size: 0.85rem; /* Texto más compacto */
+    line-height: 1.5;
+}
+
+.slider-arrow {
+    background-color: #FBE4B8; /* Color crema */
+    border: 3px solid #000;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #C1272D; /* Rojo */
+    cursor: pointer;
+    position: absolute;
+    z-index: 10;
+    transition: background-color 0.3s, transform 0.3s ease-in-out;
+}
+
+.slider-arrow:hover {
+    background-color: #fff;
+    transform: scale(1.1);
+}
+
+.slider-arrow.left-arrow {
+    left: -25px;
+}
+
+.slider-arrow.right-arrow {
+    right: -25px;
+}
+
+.slider-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Espacio entre los dos carruseles */
+.card-slider + .retro-title-center {
+    margin-top: 80px;
+}
+
+/* Responsive básico */
+@media (max-width: 768px) {
+    .slider-arrow {
+        bottom: -70px; /* Mueve las flechas debajo en móviles */
+        top: auto; /* Resetea top */
+    }
+    .slider-arrow.left-arrow {
+        left: 30%;
+        transform: translateX(-50%); /* Centra la flecha izquierda */
+    }
+    .slider-arrow.right-arrow {
+        right: 30%;
+        transform: translateX(50%); /* Centra la flecha derecha */
+    }
+    #origen .center-content {
+        padding-bottom: 100px; /* Espacio para las flechas */
+    }
+}
+
+/* ==========================================================================
+   17. CURSOR PERSONALIZADO (VINILO)
+   ========================================================================== */
+/* Oculta la "manito" nativa al pasar por botones y enlaces */
+a, button, .scroll-btn, .celda-pista {
+    cursor: none !important;
+}
+
+.vinyl-cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 25px; height: 25px;
+    border-radius: 50%;
+    background-image: url('asents/vectores/vinyl_base.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none; /* Inofensivo para que no estorbe los clicks */
+    z-index: 10000; /* Siempre encima de toda la página */
+    transform: translate(-50%, -50%); /* Centra el disco justo debajo de la punta del mouse real */
+    transition: width 0.2s, height 0.2s, box-shadow 0.2s;
+}
+
+.cursor-trail-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999; /* Justo debajo del cursor principal */
+}
+
+.trail-particle {
+    position: absolute; /* Se posiciona con top/left desde JS */
+    width: 15px;
+    height: 15px;
+    background-color: #F8AF3C; /* Amarillo/naranja retro */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: fade-out-trail 1s linear forwards;
+    box-shadow: 0 0 10px #F8AF3C, 0 0 20px #F37021;
+}
+
+@keyframes fade-out-trail {
+    from {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+}
+
+.vinyl-cursor.hovering {
+    width: 40px; height: 40px;
+    animation: spin-cursor 2s linear infinite; 
+    box-shadow: 0 0 15px rgba(248, 175, 60, 0.8); /* Resplandor naranja estilo disco */
+}
+
+@keyframes spin-cursor {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ==========================================================================
+   18. REVEAL ON SCROLL ANIMATION
+   ========================================================================== */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.5, 0, 0, 1), transform 1s cubic-bezier(0.5, 0, 0, 1);
+    transition-delay: 0.2s;
+}
+
+.reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   19. PLAYER SECTION (THE SOUNDBOARD) - NEW STRUCTURE
+   ========================================================================== */
+.section-player {
+    position: relative;
+    z-index: 5;
+    padding: 0; /* Sin padding para evitar desplazamientos del centro */
+    background-color: transparent; /* Eliminado fondo de sección */
+    transition: background-color 0.8s ease-in-out;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-main-layout {
+    display: grid;
+    grid-template-columns: 1fr 450px 1fr; /* Vinilo clavado en los 450px centrales */
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin-top: 20px;
+    z-index: 10;
+}
+
+.playlist-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    justify-self: center;
+}
+
+.playlist-viewport {
+    height: 450px; /* Misma altura que el vinilo para armonía */
+    width: 130px;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid #000;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.1);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+}
+
+.playlist-track {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.playlist-item {
+    width: 100px;
+    height: 100px;
+    border: 3px solid #000;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative; /* Necesario para posicionar el texto encima */
+    background: #000;
+    transition: transform 0.3s ease;
+}
+
+.playlist-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4); /* Oscurece la imagen para resaltar el texto */
+    transition: filter 0.3s ease;
+}
+
+.playlist-item:hover {
+    transform: scale(1.1) rotate(2deg);
+    border-color: #F37021;
+}
+
+.playlist-item:hover img {
+    filter: brightness(0.6); /* Se aclara un poco al pasar el mouse */
+}
+
+.playlist-item-name {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 0.65rem; /* Tamaño compacto para que quepa bien */
+    font-weight: 800;
+    text-align: center;
+    padding: 8px;
+    pointer-events: none; /* No interfiere con el click en el contenedor */
+    text-transform: uppercase;
+    line-height: 1.1;
+    z-index: 5;
+}
+
+.playlist-arrow {
+    background: #F8AF3C;
+    border: 3px solid #000;
+    border-radius: 8px;
+    width: 50px;
+    height: 30px;
+    cursor: none;
+    font-weight: 900;
+    box-shadow: 3px 3px 0px #000;
+}
+
+.vinyl-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-column {
+    padding-right: 80px; /* Reducido para permitir que la tarjeta se mueva más a la derecha */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Cambiado a center para despegar la información del vinilo */
+}
+
+.song-info-card {
+    color: #000000 !important; /* Negro sólido */
+    text-align: left;
+    max-width: 320px;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.song-info-card h3 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 900;
+    margin: 0;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.p-song-artist {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 8px 0 25px;
+    color: #000000; /* Forzado a negro */
+}
+
+.p-song-metadata p {
+    margin: 15px 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    border-left: 3px solid rgba(0,0,0,0.1);
+    padding-left: 12px;
+}
+
+.p-song-metadata strong {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    color: #000000; /* Etiquetas en negro sólido */
+    opacity: 0.7; /* Un poco de opacidad pero sin ser transparente */
+}
+
+.p-song-metadata span {
+    font-weight: 600;
+    color: #000000;
+}
+
+.vinyl-player-space {
+    position: relative;
+    width: 450px; /* Alineado milimétricamente con las franjas */
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.vinyl-base-img, .vinyl-lines-img {
+    position: absolute;
+    width: 80%; /* Vinilo un poco más pequeño para dar espacio a los controles */
+    height: 80%;
+    object-fit: contain;
+}
+
+.tonearm-img {
+    position: absolute;
+    width: 40%; /* Ajusta el tamaño según tu imagen */
+    height: auto;
+    top: 10%;
+    right: 5%;
+    z-index: 12;
+    transform-origin: top right; /* Punto de pivote: donde la aguja se une al brazo */
+    transform: rotate(-30deg); /* Posición de descanso inicial */
+    transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.55, 0.95); /* Movimiento más mecánico */
+    pointer-events: none;
+}
+
+.vinyl-lines-img {
+    z-index: 2;
+    animation: rotacion-vinilo 4s linear infinite;
+    animation-play-state: paused; /* Iniciamos pausado por defecto */
+}
+
+.album-cover-img {
+    position: absolute;
+    width: 28%; /* Tamaño ideal para el centro del vinilo */
+    height: 28%;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    z-index: 5;
+    object-fit: cover;
+    border: 2px solid #000;
+    animation: rotacion-album 4s linear infinite;
+    animation-play-state: paused;
+    transition: opacity 0.4s ease-in-out;
+}
+
+@keyframes rotacion-album {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Cuando se añade esta clase vía JS, la aguja se mueve al disco */
+.vinyl-player-space.is-playing .tonearm-img {
+    transform: rotate(10deg); /* Se acerca al vinilo */
+}
+
+/* --- NUEVOS ESTILOS DEL REPRODUCTOR (SOUNDBOARD) --- */
+.player-controls-container {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    z-index: 15;
+}
+
+.player-progress-area {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.time-display {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #000;
+    min-width: 35px;
+}
+
+.progress-bar-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    position: relative;
+    border: 2px solid #000;
+}
+
+.progress-bar-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%; /* Iniciamos en cero para que JS tome el control */
+    background: #C1272D; /* Rojo retro */
+    border-radius: 2px;
+}
+
+.player-buttons-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.p-control-btn {
+    background: #000;
+    color: #FBE4B8;
+    border: 3px solid #000;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+}
+
+.p-control-btn.play-main {
+    width: 70px;
+    height: 70px;
+    background: #F37021; /* Naranja quemado */
+}
+
+.p-control-btn:hover {
+    transform: scale(1.1) translateY(-2px);
+    background: #F8AF3C;
+    color: #000;
+}
+
+.p-control-btn.shuffle-active {
+    background: #F37021;
+    color: #000;
+}
+
+.spotify-sync-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1DB954; /* Verde Spotify */
+    color: #fff;
+    border: 2px solid #000;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.spotify-sync-btn img {
+    width: 18px;
+}
+
+.spotify-sync-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000;
+}
+
+.legacy-box {
+    background-color: #F8AF3C;
+    border: 4px solid #000;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 8px 8px 0px #000;
+    margin-top: 20px;
+}
+
+.legacy-box p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #7A1A1A;
+    font-weight: 600;
+    margin: 0;
+}
+
+.return-disco-btn {
+    margin-top: 60px;
+    background-color: #F8AF3C; /* Amarillo de la paleta */
+    color: #000;
+    border: 4px solid #000;
+    padding: 18px 45px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.3rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 6px 6px 0px #000;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    z-index: 10;
+}
+
+.return-disco-btn:hover {
+    transform: translate(-4px, -4px) scale(1.05);
+    box-shadow: 10px 10px 0px #000;
+    background-color: #FBE4B8;
+}
+
+.return-disco-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+}
+
+/* Permitir que el slider de Legado sea más ancho que el de Origen para mostrar 4 cartas */
+.section-legacy .card-slider {
+    max-width: 940px; /* 880px de las 4 cartas + espacio para flechas */
+}
+
+.legacy-card {
+    width: 200px;
+    height: 300px;
+    margin: 0 10px;
+    flex-shrink: 0;
+}
+
+.legacy-viewport {
+    width: 880px;
+    max-width: 100%;
+    padding: 20px 0;
+    margin: 0 auto !important;
+}
+
+.legacy-front {
+    background: #000; /* Fondo negro */
+    justify-content: center !important;
+    border-color: #F8AF3C !important; /* Amarillo de la paleta */
+    gap: 0;
+}
+
+.legacy-front h3 {
+    color: #F8AF3C; /* Amarillo de la paleta */
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 0 #000;
+    margin: 0;
+}
+
+.legacy-back {
+    background: #008282 !important; /* Turquesa */
+    border-color: #FBE4B8 !important;
+    color: #FBE4B8 !important;
+    padding: 20px !important;
+}
+
+.legacy-back p {
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+}
+
+.footer-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 5;
+    width: 100%;
+}
+
+.footer-curiosidad {
+    max-width: 300px;
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #FBE4B8;
+    text-shadow: 1px 1px 2px #000;
+    transition: opacity 0.5s ease;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    font-style: italic;
+}
+
+.footer-vinyl {
+    width: 160px !important;
+    height: 160px !important;
+    margin: 0 !important;
+    position: relative;
+    z-index: 2;
+    animation-play-state: running !important; /* Siempre girando y rebotando */
+}
